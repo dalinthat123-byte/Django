@@ -1,0 +1,29 @@
+{% extends 'home.html' %}
+
+{% block content %}
+<div class="container pt-5 mt-4">
+  <div class="row g-4 justify-content-center">
+    {% for pro in products %}
+    <div class="col-12 col-md-6 col-lg-4 col-xl-3 d-flex align-items-stretch">
+      <div class="card shadow-sm w-100 border-0 rounded-3 overflow-hidden d-flex flex-column" style="max-width: 372px;">
+        
+        {% if pro.image %}
+          <img src="{{ pro.image.url }}" class="card-img-top" alt="Pizza" style="height: 220px; object-fit: cover;">
+        {% endif %}
+        
+        <div class="card-body p-4 d-flex flex-column justify-content-between flex-grow-1">
+          <div>
+            <h2 class="fw-bold text-dark h4 mb-2">{{ pro.name }}</h2>
+            <p class="card-text text-muted small mb-2">{{ pro.description }}</p>
+            <p class="text-secondary small mb-0"><i class="bi bi-clock me-1"></i> {{ pro.prepare }}</p>
+            <p class="text-success small fw-bold mt-2 mb-0">Plus free item</p>
+          </div>
+          <h2 class="text-dark fw-bold h4 mt-3 mb-0">${{ pro.price }}</h2>
+        </div>
+        
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

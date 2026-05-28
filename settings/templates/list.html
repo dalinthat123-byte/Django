@@ -1,0 +1,57 @@
+{% extends 'home.html' %}
+
+{% block content %}
+<div class="container my-5 d-flex justify-content-center">
+  <div class="card shadow-sm" style="width: 100%; max-width: 1100px;">
+    <div class="card-header bg-white py-3">
+      <h4 class="mb-0 text-dark fw-bold">Food Menu List</h4>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+          <tr>
+            <th scope="col" style="width: 170px;" class="text-center">Image</th>
+            <th scope="col" style="width: 100px;" class="text-center">Code</th>
+            <th scope="col" style="width: 200px;">Name Of Food</th>
+            <th scope="col">Description</th>
+            <th scope="col" style="width: 140px;" class="text-center">Prepare Time</th>
+            <th scope="col" style="width: 120px;" class="text-end pe-4">Price</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for food in foods %}
+          <tr>
+            <td class="text-center">
+              {% if food.image %}
+                <img src="{{ food.image.url }}" alt="{{ food.name_of_food }}" 
+                     style="width: 140px; height: 105px; object-fit: cover; border-radius: 8px;" 
+                     class="border shadow-sm">
+              {% else %}
+                <span class="text-muted small">No Image</span>
+              {% endif %}
+            </td>
+            <td class="text-center fw-bold text-secondary">{{ food.code }}</td>
+            <td class="fw-bold text-dark">{{ food.name_of_food }}</td>
+            <td>
+              <div style="max-height: 105px; overflow-y: auto; white-space: normal; word-break: break-word; font-size: 0.95rem;" class="text-muted pe-2">
+                {{ food.description }}
+              </div>
+            </td>
+            <td class="text-center text-secondary">
+              <span class="badge bg-light text-dark border px-2 py-1.5">{{ food.prepare_time }}</span>
+            </td>
+            <td class="text-end fw-bold text-success pe-4">${{ food.price }}</td>
+          </tr>
+          {% empty %}
+          <tr>
+            <td colspan="6" class="text-center py-5 text-muted">
+              No food items found in the database.
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
